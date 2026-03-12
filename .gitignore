@@ -1,0 +1,43 @@
+# ==========================
+# Root .gitignore for Full-Stack Project
+# ==========================
+
+# --------------------------
+# Backend / Server (Node.js)
+# --------------------------
+
+# Node.js (Node)
+server/node_modules/
+server/dist/
+server/build/
+server/*.log
+server/.env
+server/.env.local
+server/.env.*.local
+
+# --------------------------
+# Frontend / Client (React)
+# --------------------------
+
+client/node_modules/
+client/build/
+client/dist/
+client/*.log
+client/.env
+client/.env.local
+client/.env.*.local
+
+# --------------------------
+# Common / Editor / System
+# --------------------------
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Logs
+*.log

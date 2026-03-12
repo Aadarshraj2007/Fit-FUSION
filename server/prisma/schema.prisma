@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  name       String?
+  password   String?
+  isVerified Boolean  @default(false)
+  role       String   @default("user")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  plans          Plan[]
+  workouts       Workout[]
+  posts          Post[]
+  threads        Thread[]
+  tips           Tip[]
+  challenges     Challenge[]            @relation("UserChallenges")
+  participations ChallengeParticipant[]
+  otps           Otp[]
+}
+
+model Plan {
+  id        String   @id @default(uuid())
+  title     String
+  content   String?
+  userId    String
+  startDate DateTime @default(now())
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id])
+  diet     Diet[]
+  workouts Workout[]
+}
+
+model Diet {
+  id          String   @id @default(uuid())
+  planId      String
+  goal        String
+  preferences String?
+  calories    Int?
+  meals       Json // store meals as JSON
+  createdAt   DateTime @default(now())
+
+  plan Plan @relation(fields: [planId], references: [id])
+}
+
+model Workout {
+  id        String   @id @default(uuid())
+  name      String
+  sets      Int?
+  reps      Int?
+  details   String?
+  week      Int?
+  day       String?
+  completed Boolean  @default(false)
+  userId    String
+  planId    String?
+  createdAt DateTime @default(now())
+
+  user User  @relation(fields: [userId], references: [id])
+  plan Plan? @relation(fields: [planId], references: [id])
+}
+
+model Thread {
+  id        String   @id @default(uuid())
+  title     String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user  User   @relation(fields: [userId], references: [id])
+  posts Post[]
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  content   String
+  threadId  String
+  userId    String
+  createdAt DateTime @default(now())
+
+  thread Thread @relation(fields: [threadId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model Tip {
+  id        Int      @id @default(autoincrement())
+  content   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Challenge {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  createdById String
+  createdAt   DateTime @default(now())
+
+  createdBy    User                   @relation("UserChallenges", fields: [createdById], references: [id])
+  participants ChallengeParticipant[]
+}
+
+model ChallengeParticipant {
+  id          String   @id @default(uuid())
+  userId      String
+  challengeId String
+  completed   Boolean  @default(false)
+  joinedAt    DateTime @default(now())
+
+  user      User      @relation(fields: [userId], references: [id])
+  challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, challengeId]) // prevent duplicate joins
+}
+
+model Otp {
+  id           Int      @id @default(autoincrement())
+  code         String
+  expiresAt    DateTime
+  email        String?
+  tempName     String?
+  tempPassword String?
+  userId       String?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
