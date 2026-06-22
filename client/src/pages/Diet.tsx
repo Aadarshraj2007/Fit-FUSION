@@ -105,7 +105,7 @@ export default function Diet() {
 
       alert("Diet saved successfully ✅");
       setSelectedMeals([]);
-      setPlan(null);
+      //setPlan(null);
       setGoal("");
       setPrefs("");
       setCalories("");

@@ -24,7 +24,7 @@ export const sendOtpEmail = async (email: string, code: string) => {
   } catch (err) {
     console.error("❌ Failed to send OTP email:", err);
   }
-  //console.log(`🔑 OTP for ${email}: ${code} (expires in ${OTP_TTL_MINUTES} minutes)`);
+  console.log(`🔑 OTP for ${email}: ${code} (expires in ${OTP_TTL_MINUTES} minutes)`);
 };
 
 export const createAndSendOtpForUser = async (

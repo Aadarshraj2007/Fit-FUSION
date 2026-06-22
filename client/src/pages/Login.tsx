@@ -303,20 +303,12 @@ export default function Login() {
             <div className="relative">
 
               <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Password"
-                className="w-full rounded-xl p-3 bg-gray-900/70 border border-gray-600 text-white"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                  type="password"
+                  placeholder="Password"
+                  className="w-full rounded-xl p-3 bg-gray-900/70 border border-gray-600 text-white"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
               />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-              >
-                {showPassword ? "🙈" : "👁"}
-              </button>
 
             </div>
 

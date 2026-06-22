@@ -39,7 +39,7 @@ Preferences: ${preferences || "none"}.
     {
       "day": "Day 1",
       "exercises": [
-        { "name": "Push-ups", "sets": 3, "reps": 12, "details": "Keep form strict" }
+        { "name": "Push-ups", "sets": 3, "reps": "12", "details": "Keep form strict" }
       ]
     }
   ]

@@ -36,7 +36,7 @@ model Plan {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 
-  user     User      @relation(fields: [userId], references: [id])
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   diet     Diet[]
   workouts Workout[]
 }
@@ -50,14 +50,14 @@ model Diet {
   meals       Json // store meals as JSON
   createdAt   DateTime @default(now())
 
-  plan Plan @relation(fields: [planId], references: [id])
+  plan Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
 }
 
 model Workout {
   id        String   @id @default(uuid())
   name      String
   sets      Int?
-  reps      Int?
+  reps      String?
   details   String?
   week      Int?
   day       String?
@@ -66,8 +66,8 @@ model Workout {
   planId    String?
   createdAt DateTime @default(now())
 
-  user User  @relation(fields: [userId], references: [id])
-  plan Plan? @relation(fields: [planId], references: [id])
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan? @relation(fields: [planId], references: [id], onDelete: Cascade)
 }
 
 model Thread {
@@ -76,7 +76,7 @@ model Thread {
   userId    String
   createdAt DateTime @default(now())
 
-  user  User   @relation(fields: [userId], references: [id])
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   posts Post[]
 }
 
@@ -87,8 +87,8 @@ model Post {
   userId    String
   createdAt DateTime @default(now())
 
-  thread Thread @relation(fields: [threadId], references: [id])
-  user   User   @relation(fields: [userId], references: [id])
+  thread Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Tip {
@@ -118,7 +118,7 @@ model ChallengeParticipant {
   completed   Boolean  @default(false)
   joinedAt    DateTime @default(now())
 
-  user      User      @relation(fields: [userId], references: [id])
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   challenge Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
 
   @@unique([userId, challengeId]) // prevent duplicate joins

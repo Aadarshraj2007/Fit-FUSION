@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Dumbbell, ChevronDown, ChevronUp } from "lucide-react";
 import api from "../api";
 
-type Exercise = { name: string; sets: number; reps: number; details?: string };
+type Exercise = { name: string; sets: number; reps: string; details?: string };
 type DayPlan = { day: string; exercises: Exercise[] };
 type WeekPlan = { week: number; days: DayPlan[] };
 
@@ -82,7 +82,7 @@ export default function AiSuggestions() {
             toSave.push({
               name: ex.name,
               sets: ex.sets,
-              reps: ex.reps,
+              reps: String(ex.reps),
               details: ex.details || "",
               week: week.week,
               day: day.day,

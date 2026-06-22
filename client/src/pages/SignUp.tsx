@@ -78,7 +78,7 @@ export default function SignUp() {
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
-      navigate("/profile");
+      navigate("/login");
     } catch (err: any) {
       setMessage("❌ Invalid or expired OTP");
     } finally {
@@ -117,7 +117,7 @@ export default function SignUp() {
             />
 
             <div className="relative">
-              <input
+              {/* <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Password"
                 className="w-full rounded-xl p-3 bg-gray-900/70 border border-gray-600 text-white"
@@ -130,7 +130,7 @@ export default function SignUp() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
               >
-                 {/* Eye toggle */}
+  
                 {showPassword ? (
                   // Open eye
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -145,7 +145,14 @@ export default function SignUp() {
                     <line x1="4" y1="20" x2="20" y2="4" strokeWidth={2} />
                   </svg>
                 )}
-              </button>
+              </button> */}
+               <input
+                  type="password"
+                  placeholder="Password"
+                  className="w-full rounded-xl p-3 bg-gray-900/70 border border-gray-600 text-white"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
 
             {/* 🔐 HELPER TEXT (OPTIONAL, ADDED) */}

@@ -12,7 +12,7 @@ export const planSchema = z.object({
 export const workoutSchema = z.object({
   name: z.string().min(1),
   sets: z.number().optional(),
-  reps: z.number().optional(),
+  reps: z.string().optional(),
   details: z.string().optional(),
   week: z.number().optional(),
   day: z.string().optional(),
